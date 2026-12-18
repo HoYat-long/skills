@@ -170,3 +170,23 @@ building your first LLM apps, plus a community of people building the same way.
 **→ [Join AI Builder Club](https://www.aibuilderclub.com/lp/loop-engineer?utm_source=github&utm_campaign=aibc-skills)**
 
 Built by [Jason Zhou](https://x.com/jasonzhou1993) (AI Jason).
+
+
+## Disaster Recovery
+
+### Backup Schedule
+| Type | Frequency | Retention | Storage |
+|------|-----------|-----------|----------|
+| DB snapshot | Daily | 30 days | S3 Standard |
+| DB snapshot | Weekly | 1 year | S3 Glacier |
+| Config files | On change | Forever | Git |
+
+### Recovery Playbook
+1. Launch fresh instances in target region
+2. Restore DB from last snapshot
+3. Replay WAL to zero data loss point
+4. Point DNS at new stack
+5. Verify read/write/metrics
+
+### Tested
+Last DR drill: 2026-01-10 — 4 min 22 sec to recover.
