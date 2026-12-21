@@ -190,3 +190,9 @@ Built by [Jason Zhou](https://x.com/jasonzhou1993) (AI Jason).
 
 ### Tested
 Last DR drill: 2026-01-10 — 4 min 22 sec to recover.
+
+
+## Contributing
+By submitting a pull request, you agree your contributions are licensed under Apache 2.0.
+## License
+[![License-Apache2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://apache.org/licenses/LICENSE-2.0)
