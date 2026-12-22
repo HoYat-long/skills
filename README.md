@@ -235,3 +235,24 @@ void givenApi_whenCreateOrder_thenPersisted() {
     assertEquals(201, resp.getStatusCode().value());
 }
 ```
+
+
+## Troubleshooting
+
+### "Port 8080 already in use"
+```bash
+# Find and kill
+lsof -ti:8080 | xargs kill -9
+# Or change port
+./mvnw spring-boot:run --server.port=9090
+```
+
+### "Database connection refused"
+- Ensure Postgres/MySQL is running
+- Check `DATABASE_URL` in `.env`
+- Try: `docker-compose up db`
+
+### OutOfMemoryError
+```bash
+java -Xmx2g -jar target/skills.jar  # Increase heap
+```
